@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>地球表面地貌模型 · TERRA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div><p class="eyebrow">EARTH OBSERVATION SYSTEM</p><h1>TERRA <span>地球表面地貌模型</span></h1></div>
+        </div>
+        <div class="topbar-meta"><span class="live-dot"></span><span>SURFACE ONLINE</span><span class="meta-divider"></span><span>REAL-TIME SUN</span></div>
+      </header>
+
+      <main class="workspace">
+        <aside class="left-rail">
+          <div class="rail-heading"><span class="section-index">MAP</span><div><p class="eyebrow">SURFACE LAYERS</p><h2>地表图层</h2></div></div>
+          <p class="rail-intro">卫星影像、地形起伏和云层共同构成完整的地球表面。</p>
+
+          <div class="control-stack">
+            <label class="switch-row"><span><i class="control-swatch terrain-swatch"></i><b>地形纹理</b><small>山脉 · 高原 · 盆地</small></span><input id="terrainToggle" type="checkbox" checked /><i class="switch"></i></label>
+            <label class="switch-row"><span><i class="control-swatch ocean-swatch"></i><b>海洋高光</b><small>海盆 · 洋脊 · 海岸</small></span><input id="oceanToggle" type="checkbox" checked /><i class="switch"></i></label>
+            <label class="switch-row"><span><i class="control-swatch cloud-swatch"></i><b>云层</b><small>独立缓慢运动</small></span><input id="cloudToggle" type="checkbox" checked /><i class="switch"></i></label>
+          </div>
+
+          <div class="slider-control">
+            <div><span>地形明暗强度</span><strong id="reliefValue">100%</strong></div>
+            <input id="reliefRange" type="range" min="0" max="180" value="100" aria-label="地形明暗强度" />
+          </div>
+          <div class="rail-footnote"><span class="footnote-line"></span><span>海拔变化以法线纹理增强显示</span></div>
+        </aside>
+
+        <section class="viewport-panel">
+          <div class="viewport-toolbar">
+            <div class="view-label"><span class="view-pip"></span>卫星视图 / ORBITAL VIEW</div>
+            <div class="toolbar-actions"><button class="icon-button" id="resetView" title="重置视角" aria-label="重置视角">↺</button><button class="icon-button" id="toggleAuto" title="自动旋转" aria-label="自动旋转">◌</button></div>
+          </div>
+          <div id="scene" class="scene"><div class="loading" id="loading"><span></span><p>正在载入地表影像</p></div></div>
+          <div class="scene-overlay overlay-top"><span>VIEW CENTER</span><strong id="locationReadout">GLOBAL / 0°</strong></div>
+          <div class="scene-overlay overlay-right"><span>SURFACE</span><strong>510.1 M km²</strong></div>
+          <div class="scene-caption"><div class="caption-rule"></div><p>拖拽旋转 · 滚轮缩放 · 右键平移</p></div>
+          <div class="scale-bar"><span></span><em>2,000 km</em></div>
+        </section>
+
+        <aside class="right-rail">
+          <div class="rail-heading"><span class="section-index">GEO</span><div><p class="eyebrow">LANDFORM INDEX</p><h2>地貌观测</h2></div></div>
+          <div class="selected-summary"><p>选择典型区域，快速观察山脉、高原、河流流域与海岸线。</p></div>
+          <div class="location-list" id="locationList">
+            <button class="location-button" data-name="东亚地貌" data-lat="29" data-lon="90"><span><b>喜马拉雅山脉</b><small>南亚 / 青藏高原南缘</small></span><em>8,849 m</em></button>
+            <button class="location-button" data-name="南美西缘" data-lat="-18" data-lon="-70"><span><b>安第斯山脉</b><small>南美洲 / 太平洋东岸</small></span><em>6,961 m</em></button>
+            <button class="location-button" data-name="亚马孙流域" data-lat="-4" data-lon="-63"><span><b>亚马孙河</b><small>南美洲 / 热带雨林</small></span><em>6,400 km</em></button>
+            <button class="location-button" data-name="北非地表" data-lat="23" data-lon="13"><span><b>撒哈拉沙漠</b><small>非洲 / 亚热带荒漠</small></span><em>9.2 M km²</em></button>
+            <button class="location-button" data-name="西太平洋" data-lat="11" data-lon="142"><span><b>马里亚纳海沟</b><small>太平洋 / 板块俯冲带</small></span><em>−10,984 m</em></button>
+          </div>
+          <div class="data-grid surface-data"><div class="data-cell"><span>海洋覆盖</span><strong>70.8%</strong></div><div class="data-cell"><span>陆地覆盖</span><strong>29.2%</strong></div><div class="data-cell"><span>最高点</span><strong>8,849 m</strong></div><div class="data-cell"><span>最低点</span><strong>−10,984 m</strong></div></div>
+          <div class="observation-note"><span class="note-icon">+</span><div><strong>分辨率说明</strong><p>全球模型适合观察大型山系、流域、荒漠和海陆轮廓。</p></div></div>
+        </aside>
+      </main>
+
+      <footer class="statusbar"><div><span class="status-key">MODEL</span><span>WGS84 / SURFACE</span></div><div><span class="status-key">SUN</span><span id="sunReadout">正在计算直射点</span></div><div><span class="status-key">IMAGERY</span><span>NASA BLUE MARBLE 8K</span></div><div class="status-attribution">ELEVATION / SPECULAR / CLOUD LAYERS</div></footer>
+    </div>
+    <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+    <script type="module" src="app.js?v=8k3"></script>
+  </body>
+</html>
