@@ -3,20 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>地球表面地貌模型 · TERRA</title>
+    <title>真实比例太阳系地貌模型 · TERRA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=solarsystem1" />
   </head>
   <body>
     <div class="app-shell">
       <header class="topbar">
         <div class="brand-lockup">
           <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
-          <div><p class="eyebrow">EARTH OBSERVATION SYSTEM</p><h1>TERRA <span>地球表面地貌模型</span></h1></div>
+          <div><p class="eyebrow">SOLAR SYSTEM OBSERVATORY</p><h1>TERRA <span>真实比例太阳系地貌模型</span></h1></div>
         </div>
-        <div class="topbar-meta"><span class="live-dot"></span><span>SURFACE ONLINE</span><span class="meta-divider"></span><span>REAL-TIME SUN</span></div>
+        <div class="topbar-meta"><span class="live-dot"></span><span>SURFACE ONLINE</span><span class="meta-divider"></span><span>REAL-TIME EPHEMERIS</span></div>
       </header>
 
       <main class="workspace">
@@ -28,6 +28,10 @@
             <label class="switch-row"><span><i class="control-swatch terrain-swatch"></i><b>地形纹理</b><small>山脉 · 高原 · 盆地</small></span><input id="terrainToggle" type="checkbox" checked /><i class="switch"></i></label>
             <label class="switch-row"><span><i class="control-swatch ocean-swatch"></i><b>海洋高光</b><small>海盆 · 洋脊 · 海岸</small></span><input id="oceanToggle" type="checkbox" checked /><i class="switch"></i></label>
             <label class="switch-row"><span><i class="control-swatch cloud-swatch"></i><b>云层</b><small>独立缓慢运动</small></span><input id="cloudToggle" type="checkbox" checked /><i class="switch"></i></label>
+            <label class="switch-row"><span><i class="control-swatch moon-swatch"></i><b>月球</b><small>8K 月面 · 实时位置</small></span><input id="moonToggle" type="checkbox" checked /><i class="switch"></i></label>
+            <label class="switch-row"><span><i class="control-swatch sun-swatch"></i><b>太阳</b><small>4K 光球层 · 日照方向</small></span><input id="sunToggle" type="checkbox" checked /><i class="switch"></i></label>
+            <label class="switch-row"><span><i class="control-swatch planet-swatch"></i><b>其他行星</b><small>水星至冥王星 · 真实位置</small></span><input id="planetToggle" type="checkbox" checked /><i class="switch"></i></label>
+            <label class="switch-row"><span><i class="control-swatch orbit-swatch"></i><b>运行轨迹</b><small>九条日心轨道 · 月球轨道</small></span><input id="orbitToggle" type="checkbox" checked /><i class="switch"></i></label>
           </div>
 
           <div class="slider-control">
@@ -39,34 +43,55 @@
 
         <section class="viewport-panel">
           <div class="viewport-toolbar">
-            <div class="view-label"><span class="view-pip"></span>卫星视图 / ORBITAL VIEW</div>
-            <div class="toolbar-actions"><button class="icon-button" id="resetView" title="重置视角" aria-label="重置视角">↺</button><button class="icon-button" id="toggleAuto" title="自动旋转" aria-label="自动旋转">◌</button></div>
+            <div class="view-label"><span class="view-pip"></span>天体观测 / CELESTIAL VIEW</div>
+            <div class="toolbar-actions"><button class="icon-button" id="resetView" title="重置视角" aria-label="重置视角">↺</button><button class="icon-button" id="toggleAuto" title="巡航旋转" aria-label="巡航旋转">◌</button></div>
           </div>
-          <div id="scene" class="scene"><div class="loading" id="loading"><span></span><p>正在载入地表影像</p></div></div>
+          <div id="scene" class="scene"><div class="loading" id="loading"><span></span><p>正在载入高精度天体纹理</p></div></div>
           <div class="scene-overlay overlay-top"><span>VIEW CENTER</span><strong id="locationReadout">GLOBAL / 0°</strong></div>
-          <div class="scene-overlay overlay-right"><span>SURFACE</span><strong>510.1 M km²</strong></div>
-          <div class="scene-caption"><div class="caption-rule"></div><p>拖拽旋转 · 滚轮缩放 · 右键平移</p></div>
-          <div class="scale-bar"><span></span><em>2,000 km</em></div>
+          <div class="scene-overlay overlay-right"><span id="surfaceLabel">SURFACE</span><strong id="surfaceValue">510.1 M km²</strong></div>
+          <div class="scene-caption"><div class="caption-rule"></div><p id="sceneCaption">拖拽旋转 · 滚轮缩放 · 右键平移</p></div>
+          <div class="scale-bar"><span></span><em id="scaleLabel">2,000 km</em></div>
+          <div id="bodyLabels"></div>
         </section>
 
-        <aside class="right-rail">
-          <div class="rail-heading"><span class="section-index">GEO</span><div><p class="eyebrow">LANDFORM INDEX</p><h2>地貌观测</h2></div></div>
-          <div class="selected-summary"><p>选择典型区域，快速观察山脉、高原、河流流域与海岸线。</p></div>
-          <div class="location-list" id="locationList">
-            <button class="location-button" data-name="东亚地貌" data-lat="29" data-lon="90"><span><b>喜马拉雅山脉</b><small>南亚 / 青藏高原南缘</small></span><em>8,849 m</em></button>
-            <button class="location-button" data-name="南美西缘" data-lat="-18" data-lon="-70"><span><b>安第斯山脉</b><small>南美洲 / 太平洋东岸</small></span><em>6,961 m</em></button>
-            <button class="location-button" data-name="亚马孙流域" data-lat="-4" data-lon="-63"><span><b>亚马孙河</b><small>南美洲 / 热带雨林</small></span><em>6,400 km</em></button>
-            <button class="location-button" data-name="北非地表" data-lat="23" data-lon="13"><span><b>撒哈拉沙漠</b><small>非洲 / 亚热带荒漠</small></span><em>9.2 M km²</em></button>
-            <button class="location-button" data-name="西太平洋" data-lat="11" data-lon="142"><span><b>马里亚纳海沟</b><small>太平洋 / 板块俯冲带</small></span><em>−10,984 m</em></button>
-          </div>
-          <div class="data-grid surface-data"><div class="data-cell"><span>海洋覆盖</span><strong>70.8%</strong></div><div class="data-cell"><span>陆地覆盖</span><strong>29.2%</strong></div><div class="data-cell"><span>最高点</span><strong>8,849 m</strong></div><div class="data-cell"><span>最低点</span><strong>−10,984 m</strong></div></div>
-          <div class="observation-note"><span class="note-icon">+</span><div><strong>分辨率说明</strong><p>全球模型适合观察大型山系、流域、荒漠和海陆轮廓。</p></div></div>
+        <aside class="right-rail celestial-rail">
+          <section class="celestial-section celestial-primary" aria-labelledby="celestialHeading">
+            <div class="rail-heading"><span class="section-index">ORB</span><div><p class="eyebrow">CELESTIAL DYNAMICS</p><h2 id="celestialHeading">天体运行</h2></div></div>
+            <label class="body-target-control" for="bodyTarget"><span>观测目标</span><select id="bodyTarget"><option value="system">完整太阳系</option><option value="sun">太阳</option><option value="mercury">水星</option><option value="venus">金星</option><option value="earth" selected>地球</option><option value="moon">月球</option><option value="mars">火星</option><option value="jupiter">木星</option><option value="saturn">土星</option><option value="uranus">天王星</option><option value="neptune">海王星</option><option value="pluto">冥王星</option></select></label>
+            <div class="time-control">
+              <label for="simulationDateTime"><span>模拟时间</span><em>UTC</em></label>
+              <div class="time-input-row"><input id="simulationDateTime" type="datetime-local" step="1" /><button type="button" id="applyTime">应用</button></div>
+            </div>
+            <div class="playback-controls">
+              <button type="button" class="playback-button" id="playPause" title="暂停时间" aria-label="暂停时间">Ⅱ</button>
+              <select id="timeScale" aria-label="时间运行速度">
+                <option value="1">实时 · 1×</option>
+                <option value="60">1 分钟/秒 · 60×</option>
+                <option value="3600">1 小时/秒 · 3,600×</option>
+                <option value="86400">1 天/秒 · 86,400×</option>
+                <option value="604800">1 周/秒 · 604,800×</option>
+                <option value="2592000">30 天/秒 · 2,592,000×</option>
+                <option value="31557600">1 年/秒 · 31,557,600×</option>
+              </select>
+              <button type="button" class="playback-button" id="resetNow" title="返回当前时间" aria-label="返回当前时间">↻</button>
+            </div>
+            <div class="simulation-readout"><span>SIMULATION UTC</span><strong id="simulationTime">正在同步</strong></div>
+            <div class="celestial-data">
+              <div><span id="metricLabel1">直径</span><strong id="metricValue1">--</strong></div>
+              <div><span id="metricLabel2">当前日心距离</span><strong id="metricValue2">--</strong></div>
+              <div><span id="metricLabel3">公转周期</span><strong id="metricValue3">--</strong></div>
+              <div><span id="metricLabel4">自转周期</span><strong id="metricValue4">--</strong></div>
+            </div>
+            <div class="texture-readout"><span>SURFACE TEXTURE</span><strong id="textureStatus">按需加载</strong></div>
+            <div class="orbit-legend"><span><i class="planet-orbit-key"></i>九颗行星/矮行星日心轨道</span><span><i class="moon-orbit-key"></i>月球绕地轨道</span></div>
+            <p class="scale-note">尺寸与距离使用同一真实比例：1 场景单位 = 3,933 km。</p>
+          </section>
         </aside>
       </main>
 
-      <footer class="statusbar"><div><span class="status-key">MODEL</span><span>WGS84 / SURFACE</span></div><div><span class="status-key">SUN</span><span id="sunReadout">正在计算直射点</span></div><div><span class="status-key">IMAGERY</span><span>NASA BLUE MARBLE 8K</span></div><div class="status-attribution">ELEVATION / SPECULAR / CLOUD LAYERS</div></footer>
+      <footer class="statusbar"><div><span class="status-key">MODEL</span><span>HELIOCENTRIC / TRUE SCALE</span></div><div><span class="status-key">SUN</span><span id="sunReadout">正在计算直射点</span></div><div><span class="status-key">MOON</span><span id="moonReadout">正在计算月球位置</span></div><div class="status-attribution">NASA / SSS PLANETARY TEXTURES</div></footer>
     </div>
-    <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
-    <script type="module" src="app.js?v=8k3"></script>
+    <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/","astronomy-engine":"./vendor/astronomy-engine.js"}}</script>
+    <script type="module" src="app.js?v=solarsystem1"></script>
   </body>
 </html>
